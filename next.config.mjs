@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'url';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -12,6 +14,10 @@ const nextConfig = {
     remotePatterns: [{ protocol: 'https', hostname: '**' }],
   },
   transpilePackages: ['three'],
+  webpack(config) {
+    config.resolve.alias['hls.js'] = fileURLToPath(new URL('./src/lib/hls-mock.js', import.meta.url));
+    return config;
+  },
 };
 
 export default nextConfig;

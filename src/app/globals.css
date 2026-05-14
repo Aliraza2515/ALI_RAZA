@@ -100,7 +100,6 @@ html {
 }
 [data-hero-title] .line {
   opacity: 0;
-  transform: translateY(110%);
 }
 
 /* Webkit scrollbar */

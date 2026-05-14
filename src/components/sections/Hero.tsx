@@ -21,11 +21,10 @@ export function Hero() {
     if (!el) return;
     const ctx = gsap.context(() => {
       gsap.set('[data-hero-eyebrow], [data-hero-sub], [data-hero-cta], [data-hero-meta]', { opacity: 0 });
-      gsap.set('[data-hero-title] .line', { yPercent: 110, opacity: 0 });
 
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 1.6 });
       tl.to('[data-hero-eyebrow]', { y: 0, opacity: 1, duration: 0.9 })
-        .to('[data-hero-title] .line', { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, '<0.05')
+        .fromTo('[data-hero-title] .line', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, '<0.05')
         .to('[data-hero-sub]', { y: 0, opacity: 1, duration: 0.9 }, '<0.2')
         .to('[data-hero-cta]', { y: 0, opacity: 1, duration: 0.8 }, '<0.1')
         .to('[data-hero-meta]', { y: 0, opacity: 1, duration: 0.8 }, '<0.05');
